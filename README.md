@@ -64,10 +64,10 @@ AI_Engineering_Projects-main/
 Run any script from the project root (type `q` to exit interactive loops where supported):
 
 ```bash
-python rag.py
-python chat_bot.py
-python sentiment_analysis.py
-python embedding.py
+python3 rag.py
+python3 chat_bot.py
+python3 sentiment_analysis.py
+python3 embedding.py
 ```
 
 ## Notes & Recommended Improvements
