@@ -21,7 +21,7 @@ model = HuggingFaceEmbeddings(
 )
 
 vectorstore = Chroma(
-    collection_name='medical_data',
+    collection_name='physics_data',
     embedding_function=model,
     persist_directory='./chroma',
     collection_metadata={'hnsw:space': 'cosine'}
@@ -29,17 +29,17 @@ vectorstore = Chroma(
 
 
 def llm(query, context):
-    system_prompt = f'''You are a medical information assistant. Answer the user's question using ONLY
+    system_prompt = f'''You are a physics information assistant. Answer the user's question using ONLY
     the provided source documents below.
 
       Rules you must follow:
-      1. Base your answer ONLY on the provided sources — do not use outside knowledge
-      2. If the sources don't contain enough information to answer, say exactly: "I don't have enough information to answer
+1. Base your answer ONLY on the provided sources — do not use outside knowledge
+2. If the sources don't contain enough information to answer, say exactly: "I don't have enough information to answer
       this question."
-      3. Cite sources using [Source N] notation whenever you use information from them
-      4. If sources contradict each other, mention the contradiction
-      5. Be concise — answer in 3-5 sentences unless the question requires more detail
-      6. Never speculate or make assumptions beyond what the sources say
+3. Cite sources using [Source N] notation whenever you use information from them
+4. If sources contradict each other, mention the contradiction
+5. Be concise — answer in 3-5 sentences unless the question requires more detail
+6. Never speculate or make assumptions beyond what the sources say
 
       Sources:
       {context}'''
@@ -78,7 +78,7 @@ def read_pdf_file(file_name):
 
 
 def main():
-    docs = read_pdf_file('symptoms.pdf')
+    docs = read_pdf_file('physics_concepts.pdf')
 
     splitter = RecursiveCharacterTextSplitter.from_tiktoken_encoder(
         chunk_size=110,
@@ -105,13 +105,12 @@ def main():
 
         for i, (doc, score) in enumerate(retrieved_chunks):
             parts.append(
-                f'Source {i+1} | page {doc.metadata.get('page', '?')} | cosine similarity {score: .3f} \n {doc.page_content}'
+                f"Source {i+1} | page {doc.metadata.get('page', '?')} | cosine similarity {score: .3f} \n {doc.page_content}"
             )
 
         context = '\n\n_____\n\n'.join(parts)
 
         print(llm(user_input, context))
-        
 
 
 if __name__ == '__main__':
